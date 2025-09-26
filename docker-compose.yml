@@ -1,0 +1,43 @@
+version: "3.8"
+services:
+  clamav:
+    image: clamav/clamav:stable
+    container_name: clamav
+    ports:
+      - "3310:3310"
+    volumes:
+      - clamav_db:/var/lib/clamav
+      - ./clamav/log:/var/log/clamav
+      - ./uploads:/uploads
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:6
+    container_name: mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ./api
+    container_name: antivirus-api
+    ports:
+      - "8000:8000"
+    depends_on:
+      - clamav
+      - mongo
+    environment:
+      - CLAMD_HOST=clamav
+      - CLAMD_PORT=3310
+      - MONGO_URL=mongodb://mongo:27017
+      - UPLOAD_DIR=/uploads
+    volumes:
+      - ./uploads:/uploads
+    restart: unless-stopped
+
+volumes:
+  clamav_db:
+  mongo_data:
