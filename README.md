@@ -1,4 +1,4 @@
-# 🛡️ Docker Antivirus Scanner
+# Docker Antivirus Scanner
 
 A containerized antivirus scanning system built with FastAPI, ClamAV, and MongoDB.
 
@@ -8,7 +8,7 @@ A containerized antivirus scanning system built with FastAPI, ClamAV, and MongoD
 [![ClamAV](https://img.shields.io/badge/ClamAV-Latest-orange.svg)](https://www.clamav.net/)
 [![MongoDB](https://img.shields.io/badge/MongoDB-6.0+-green.svg)](https://www.mongodb.com/)
 
-## 🚀 Quick Start
+##  Quick Start
 
 ```bash
 # Clone the repository
@@ -24,7 +24,7 @@ curl -X POST "http://localhost:8000/scan" \
      -F "file=@eicar.com"
 ```
 
-## 📋 Features
+##  Features
 
 - ✅ **REST API** for file uploads and virus scanning
 - ✅ **Real-time scanning** with ClamAV engine
@@ -34,7 +34,7 @@ curl -X POST "http://localhost:8000/scan" \
 - ✅ **Cross-platform support** (Windows, Linux, macOS)
 - ✅ **Scalable architecture** with microservices
 
-## 🏗️ Architecture
+##  Architecture
 
 ```
 ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
@@ -50,14 +50,14 @@ curl -X POST "http://localhost:8000/scan" \
                     └─────────────────┘
 ```
 
-## 🛠️ Prerequisites
+##  Prerequisites
 
 - Docker Engine 20.0+
 - Docker Compose 2.0+
 - 4GB RAM minimum (for ClamAV database)
 - 10GB disk space
 
-## 📦 Installation
+##  Installation
 
 1. **Clone the repository**
 
@@ -81,7 +81,7 @@ curl -X POST "http://localhost:8000/scan" \
 4. **Access the API documentation**
    Open http://localhost:8000/docs in your browser
 
-## 🧪 Testing
+##  Testing
 
 ### Using curl
 
@@ -113,7 +113,7 @@ python test_upload.py
 }
 ```
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 docker-antivirus-scanner/
@@ -130,7 +130,7 @@ docker-antivirus-scanner/
 └── README.md                  # This file
 ```
 
-## 🔧 Configuration
+##  Configuration
 
 ### Environment Variables
 
@@ -149,7 +149,7 @@ docker-antivirus-scanner/
 | ClamAV  | 3310  | Antivirus daemon          |
 | MongoDB | 27017 | Database service          |
 
-## 🐛 Troubleshooting
+##  Troubleshooting
 
 ### Common Issues
 
@@ -179,7 +179,7 @@ netstat -ano | findstr :8000
 netstat -ano | findstr :27017
 ```
 
-## 📊 API Endpoints
+##  API Endpoints
 
 | Method | Endpoint | Description                   |
 | ------ | -------- | ----------------------------- |
@@ -187,14 +187,14 @@ netstat -ano | findstr :27017
 | `GET`  | `/docs`  | Interactive API documentation |
 | `GET`  | `/redoc` | Alternative API documentation |
 
-## 🔒 Security Considerations
+##  Security Considerations
 
 - Files are stored with UUID prefixes to prevent conflicts
 - ClamAV database is automatically updated
 - All scan results include timestamps and metadata
 - Consider implementing authentication for production use
 
-## 🚀 Production Deployment
+##  Production Deployment
 
 ### Docker Swarm
 
@@ -212,7 +212,7 @@ See `k8s/` directory for Kubernetes manifests (coming soon)
 - Configure resource limits in production
 - Set up proper logging and monitoring
 
-## 📈 Monitoring
+##  Monitoring
 
 ### Health Checks
 
@@ -227,7 +227,7 @@ docker exec antivirus-api python -c "import clamd; print(clamd.ClamdNetworkSocke
 docker exec mongo mongosh --eval "db.runCommand('ping')"
 ```
 
-## 🤝 Contributing
+##  Contributing
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)
@@ -235,18 +235,18 @@ docker exec mongo mongosh --eval "db.runCommand('ping')"
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
-## 📝 License
+##  License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 🙏 Acknowledgments
+##  Acknowledgments
 
 - [ClamAV](https://www.clamav.net/) - Open source antivirus engine
 - [FastAPI](https://fastapi.tiangolo.com/) - Modern Python web framework
 - [MongoDB](https://www.mongodb.com/) - Document database
 - [Docker](https://www.docker.com/) - Containerization platform
 
-## 📞 Support
+##  Support
 
 If you have any questions or need help with deployment, please:
 
@@ -256,4 +256,4 @@ If you have any questions or need help with deployment, please:
 
 ---
 
-**Made with ❤️ using Docker, FastAPI, ClamAV, and MongoDB**
+
